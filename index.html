@@ -269,7 +269,7 @@ function getDepthColor(d){
 }
 
 /* LOAD DATA */
-fetch("https://raw.githubusercontent.com/Akhilavg1425/unit-2/main/earthquakes.geojson")
+fetch("data/earthquakes.geojson")
 .then(res=>res.json())
 .then(data=>{
   geojsonData=data;
@@ -359,7 +359,7 @@ function updateHistogramForDay(day){
 
 /* RISK ZONES (Accurate along tectonic plates) */
 function addRiskZones(){
-  fetch("plates.geojson")
+  fetch("data/plates.geojson")
   .then(res=>res.json())
   .then(data=>{
     L.geoJson(data,{
@@ -369,7 +369,7 @@ function addRiskZones(){
         fillOpacity:0.2  // now clearly visible
       },
       onEachFeature:(f,layer)=>{
-        layer.bindTooltip("High Seismic Risk Zone",{permanent:false});
+        layer.bindTooltip("Plate boundary",{sticky:true});
       }
     }).addTo(map);
   });
